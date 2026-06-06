@@ -39,8 +39,7 @@ namespace PersonJSON_wpf_
         {
             
             var Person = InitPerson();
-            People.Add(Person);
-            RefreshGrid();
+            People.Add(Person);   
             ResetForm();
         }
 

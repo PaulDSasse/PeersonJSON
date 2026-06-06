@@ -45,7 +45,6 @@
         <!-- BUTTONS -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
             <Button Content="Add" Width="80" Margin="5" Click="Add_Click"/>
-            <!-- <Button Content="Edit" Width="80" Margin="5" Click="Edit_Click"/> -->
             <Button Content="Update" Width="80" Margin="5" Click="Update_Click"/>
             <Button Content="Remove" Width="80" Margin="5" Click="Remove_Click"/>
             <Button Content="Reset" Width="80" Margin="5" Click="Reset_Click"/>
@@ -61,7 +60,6 @@
                 Margin="0,0,0,10"
                 SelectionChanged="PeopleGrid_SelectionChanged">
 
-            
             <DataGrid.Columns>
                 <DataGridTextColumn Header="First Name" Binding="{Binding firstName}"/>
                 <DataGridTextColumn Header="Last Name" Binding="{Binding lastName}"/>
@@ -76,7 +74,8 @@
                Grid.Row="3"
                Height="25"
                VerticalAlignment="Center"
-               Foreground="DarkGreen"/>
+               Foreground="DarkGreen"/
+        >
 
     </Grid>
 </Window>
