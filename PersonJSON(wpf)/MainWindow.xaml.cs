@@ -12,6 +12,7 @@ namespace PersonJSON_wpf_
     {
         
         private Person? OldPerson { get; set; }
+        private People People { get; set; } = new People();
         public MainWindow()
         {
             ResetForm();
