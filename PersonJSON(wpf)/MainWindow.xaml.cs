@@ -99,6 +99,20 @@ namespace PersonJSON_wpf_
             StatusText.Text = "Success";   
         }
 
+        private void GetList_Click(object sender, RoutedEventArgs e)
+        {
+            if (TypeBox.SelectedItem is PersonType selectedType)
+            {
+                var emailList = People.GetEmailList(selectedType);
+                Clipboard.SetText(emailList);
+                StatusText.Text = "Success";
+            }
+            else
+            {
+                StatusText.Text = "No type selected";
+            }
+        }
+
         private Person InitPerson()
         {
             var ret = new Person

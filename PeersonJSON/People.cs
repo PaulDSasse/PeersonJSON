@@ -12,6 +12,16 @@ namespace PeersonJSON
             return _personList.ToList();
         }
 
+        public string GetEmailList(PersonType PersonType) { 
+            var ret = string.Empty;
+            var emails = _personList
+                .Where(p => p.PersonType == PersonType)
+                .Select(p => p.Email)
+                .Where(email => !string.IsNullOrEmpty(email))
+                .ToList();
+            ret = string.Join(";", emails);
+            return ret;
+        }
 
         public EditResult Update(Person oldPerson, Person newPerson)
         {
