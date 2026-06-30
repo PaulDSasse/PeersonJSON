@@ -74,6 +74,32 @@ namespace PersonJSONCore
                 _personList,
                 JsonOptions);
         }
+
+        public void LoadFromJson(string json)
+        {
+            var people = JsonSerializer.Deserialize<List<Person>>(json, JsonOptions);
+
+            HashSet<Person> tempPersonList = [];
+
+            if (people is not null)
+            {
+                foreach (var person in people)
+                {
+                    tempPersonList.Add(person);
+                }
+            }
+
+            if (tempPersonList.Count > 0)
+            {
+                _personList.Clear();
+
+                foreach (var person in tempPersonList)
+                {
+                    _personList.Add(person);
+                }
+            }
+        }
+
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
             WriteIndented = true,

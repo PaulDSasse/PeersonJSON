@@ -15,15 +15,15 @@ namespace PersonJSON_wpf_
         private People People { get; set; } = new People();
         public MainWindow()
         {
+            InitializeComponent();
+            TypeBox.ItemsSource = Enum.GetValues<PersonType>();
             ResetForm();
-
         }
 
         private bool ResetForm()
         {
             var ret = true;
-            InitializeComponent();
-            TypeBox.ItemsSource = Enum.GetValues<PersonType>();
+            
             TypeBox.SelectedItem = PersonType.Client;
             LastNameBox.Text = string.Empty;
             EmailBox.Text = string.Empty;
@@ -97,6 +97,17 @@ namespace PersonJSON_wpf_
             var JSONVal = People.Serialize();
             Clipboard.SetText(JSONVal);
             StatusText.Text = "Success";   
+        }
+
+        private void GetJson_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new GetJSONDialog();
+            if (dlg.ShowDialog() == true)
+            {
+                var JSON = dlg.Json;
+                People.LoadFromJson(JSON);
+                ResetForm();
+            }
         }
 
         private void GetList_Click(object sender, RoutedEventArgs e)

@@ -51,6 +51,7 @@
             <Button Content="Remove" Width="80" Margin="5" Click="Remove_Click"/>
             <Button Content="Reset" Width="80" Margin="5" Click="Reset_Click"/>
             <Button Content="Copy JSON" Width="100" Margin="5" Click="CopyJson_Click"/>
+            <Button Content="Import List" Width="100" Margin="5" Click="GetJson_Click"/>
         </StackPanel>
 
         <!-- GRID -->
