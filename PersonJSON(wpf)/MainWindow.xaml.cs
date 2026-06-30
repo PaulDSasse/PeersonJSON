@@ -1,4 +1,4 @@
-﻿using PeersonJSON;
+﻿using PersonJSONCore;
 using System.Diagnostics.Eventing.Reader;
 using System.Windows;
 using System.Windows.Controls;

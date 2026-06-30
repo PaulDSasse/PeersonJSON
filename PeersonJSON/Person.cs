@@ -1,4 +1,4 @@
-﻿namespace PeersonJSON
+﻿namespace PersonJSONCore
 {
  
     public enum EditResult
